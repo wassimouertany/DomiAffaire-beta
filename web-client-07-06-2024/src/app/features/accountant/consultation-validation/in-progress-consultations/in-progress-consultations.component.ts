@@ -1,7 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { Router } from '@angular/router';
 import { AccountantServiceService } from 'src/app/core/services/accountant-service.service';
 import { DarkModeService } from 'src/app/core/services/dark-mode.service';
 import { ToastService } from 'src/app/core/services/toast.service';
@@ -12,11 +11,9 @@ import { ToastService } from 'src/app/core/services/toast.service';
   styleUrls: ['./in-progress-consultations.component.css'],
 })
 export class InProgressConsultationsComponent implements OnInit {
-  chatId:any
   requestID:any;
   isAcceptModalOpen: boolean = false;
   isRejectModalOpen: boolean = false;
-  isConversationModalOpen: boolean = false;
   selectedConsultation: any;
   isDetailsModalOpen: boolean = false;
   consultations: any;
@@ -26,8 +23,7 @@ export class InProgressConsultationsComponent implements OnInit {
     private accountantService: AccountantServiceService,
     private sanitizer: DomSanitizer,
     private darkModeService: DarkModeService,
-    private toastService:ToastService,
-    private router:Router
+    private toastService:ToastService
   ) {}
   ngOnInit(): void {
     this.getInProgressConsultationRequests();
@@ -95,9 +91,7 @@ export class InProgressConsultationsComponent implements OnInit {
     this.accountantService.acceptConsultationRequest(this.requestID).subscribe({
       next: (data: any) => {
         console.log(data);
-        this.chatId=data.id;
         this.toastService.showToast("success","Consultation Request Validated.");
-        this.openConversationModal();
         this.getInProgressConsultationRequests();
       },
       error: (err: HttpErrorResponse) => {
@@ -154,13 +148,6 @@ export class InProgressConsultationsComponent implements OnInit {
     this.isRejectModalOpen =  !this.isRejectModalOpen ;
   }
 
-  openConversationModal() {
-    this.isConversationModalOpen = !this.isConversationModalOpen;
-  }
-
-  closeConversationModal() {
-    this.isConversationModalOpen = !this.isConversationModalOpen;
-  }
   confirmAccept() {
     this.closeAcceptModal();
     this.accept();
@@ -176,10 +163,4 @@ export class InProgressConsultationsComponent implements OnInit {
   cancelReject() {
     this.closeRejectModal();
   }
-
-  startConversation() {
-    this.router.navigate(['/chat', this.chatId]);
-    this.closeConversationModal();
-  }
-
 }

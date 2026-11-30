@@ -5,15 +5,8 @@
         Consultation Requests
       </h2>
       <div class="intro-y box bg-primary p-5 mt-6">
-        <button
-          type="button"
-          routerLink="/chat"
-          class="btn text-slate-600 dark:text-slate-300 w-full bg-white dark:bg-darkmode-300 dark:border-darkmode-300 mt-1"
-        >
-          <i class="w-4 h-4 mr-2 fa-regular fa-comments"></i> View Your Chats
-        </button>
         <div
-          class="border-t border-white/10 dark:border-darkmode-400 mt-6 pt-6 text-white"
+          class="text-white"
         >
           <a
             routerLink="/accountant/in-progress-consultations"
@@ -308,35 +301,6 @@
           <button
             class="btn btn-secondary"
             (click)="closeRejectModal()"
-            type="button"
-          >
-            Cancel
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<div *ngIf="isConversationModalOpen" class="modal-overlay">
-  <div
-    class="modal-content"
-  >
-    <span class="close" (click)="closeConversationModal()">&times;</span>
-
-    <div class="intro-y grid grid-cols-11 gap-5 mt-5">
-      <div class="col-span-12 lg:col-span-4 2xl:col-span-3">
-        <div class="box p-5 rounded-md text-center font-bold">
-          <p class="mb-5">Do you want to start a conversation with this user?</p>
-          <button
-            class="btn btn-primary mr-5"
-            (click)="startConversation()"
-            type="button"
-          >
-            Yes
-          </button>
-          <button
-            class="btn btn-secondary"
-            (click)="closeConversationModal()"
             type="button"
           >
             Cancel
