@@ -1,7 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { Router } from '@angular/router';
 import { AccountantServiceService } from 'src/app/core/services/accountant-service.service';
 import { DarkModeService } from 'src/app/core/services/dark-mode.service';
 import { ToastService } from 'src/app/core/services/toast.service';
@@ -17,13 +16,11 @@ export class RejectedRequestsComponent implements OnInit {
   requestId:any;
   isDetailsModalOpen: boolean = false;
   isAcceptModalOpen: boolean = false;
-  isConversationModalOpen:boolean=false;
   constructor(
     private accountantService: AccountantServiceService,
     private sanitizer: DomSanitizer,
     private darkModeService: DarkModeService,
-    private toastService:ToastService,
-    private router:Router
+    private toastService:ToastService
   ) {}
   ngOnInit(): void {
     this.getRejectedConsultationRequests();
@@ -96,7 +93,6 @@ console.log(this.requestId)
       next: (data: any) => {
         console.log(data);
         this.toastService.showToast("success",data.message);
-        this.openConversationModal();
         this.getRejectedConsultationRequests();
       },
       error: (err: HttpErrorResponse) => {
@@ -116,20 +112,5 @@ console.log(this.requestId)
   confirmAccept() {
     this.openOrCloseAcceptModal();
     this.accept();
-  }
-  startConversation() {
-    // Add your logic here to navigate to "/"" or perform any other action
-    // For example:
-    this.router.navigate(['/chat']);
-    // Close the conversation modal
-    this.closeConversationModal();
-  }
-  openConversationModal() {
-    this.isConversationModalOpen = !this.isConversationModalOpen;
-  }
-
-  // Function to close the conversation modal
-  closeConversationModal() {
-    this.isConversationModalOpen = !this.isConversationModalOpen;
   }
 }

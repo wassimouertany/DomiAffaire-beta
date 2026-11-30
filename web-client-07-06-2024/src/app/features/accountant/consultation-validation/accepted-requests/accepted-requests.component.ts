@@ -1,7 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { Router } from '@angular/router';
 import { AccountantServiceService } from 'src/app/core/services/accountant-service.service';
 import { DarkModeService } from 'src/app/core/services/dark-mode.service';
 import { ToastService } from 'src/app/core/services/toast.service';
@@ -19,8 +18,7 @@ export class AcceptedRequestsComponent implements OnInit{
     private accountantService: AccountantServiceService,
     private sanitizer: DomSanitizer,
     private darkModeService: DarkModeService,
-    private toastService:ToastService,
-    private router:Router
+    private toastService:ToastService
   ) {}
   ngOnInit(): void {
     this.getAcceptedConsultationRequests();

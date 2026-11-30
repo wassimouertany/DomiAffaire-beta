@@ -117,14 +117,6 @@ const routes: Routes = [
             (m) => m.CompanyCreationModule
           )
       },
-      {
-        path: 'chat/:id',
-        loadChildren: () =>
-          import('./features/chat/chat.module').then(
-            (m) => m.ChatModule
-          ),
-        // canActivateChild: [ClientGuard],
-      },
     ],
   },
   {
